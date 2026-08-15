@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "Video Streaming - Personalized Recommendations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "profileId", "value": "1" },
+    { "key": "otherUsersProfileId", "value": "999" }
+  ],
+  "item": [
+    {
+      "name": "Personalized Recommendations",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/api/user/profiles/{{profileId}}/recommendations?limit=10"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Request succeeds', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Reasons are populated', () => (body.data || []).forEach(item => pm.expect(item.reason).to.be.a('string').and.not.empty));",
+              "pm.test('Video IDs are unique', () => { const ids = (body.data || []).map(item => item.videoId); pm.expect(new Set(ids).size).to.eql(ids.length); });",
+              "pm.test('Scores descend', () => { const scores = (body.data || []).map(item => item.score); pm.expect(scores).to.eql([...scores].sort((a, b) => b - a)); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject Another User's Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/api/user/profiles/{{otherUsersProfileId}}/recommendations?limit=10"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Foreign profile is forbidden', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

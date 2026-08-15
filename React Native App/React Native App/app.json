@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "FrameHouse",
+    "slug": "framehouse-mobile",
+    "version": "1.0.1",
+    "orientation": "default",
+    "icon": "./assets/images/framehouse-icon.png",
+    "scheme": "framehouse",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/images/framehouse-icon.png",
+      "bundleIdentifier": "com.videostreaming.framehouse",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "tez",
+          "phonepe",
+          "paytmmp"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#17111F",
+        "foregroundImage": "./assets/images/framehouse-icon.png"
+      },
+      "package": "com.videostreaming.framehouse",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/framehouse-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#7C3AED",
+          "dark": {
+            "backgroundColor": "#09080B"
+          },
+          "image": "./assets/images/framehouse-icon.png",
+          "imageWidth": 92
+        }
+      ],
+      "expo-secure-store",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow FrameHouse to select a viewer profile photo.",
+          "cameraPermission": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "expo-image"
+    ]
+  }
+}
